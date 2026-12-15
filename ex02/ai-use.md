@@ -25,3 +25,33 @@ Fresh context, with no prior discussion or earlier solutions used.
 ## Notes
 
 Edge cases from the spec were tested with temporary files kept outside the repository.
+
+---
+
+# AI Use: Requirements Analysis (assumptions-ai.md)
+
+## Tool / Model
+
+Claude Code (VS Code extension), model Claude Sonnet 5.5 (`claude-sonnet-5-5`).
+
+## Role
+
+Requirements Analyst: identified missing, ambiguous or unclear requirements in the exercise 2 description and wrote them to `ex02/assumptions-ai.md`. It did not implement the exercise or write the specification.
+
+## Main prompt(s)
+
+"Based only on that description, identify requirements that are missing, ambiguous, or need clarification." The prompt asked for the findings to be written in `ex02/assumptions-ai.md`, with each question explained briefly, without implementing the exercise or writing the final specification. It told Claude not to read `assumptions-human.md`, `spec.md`, existing solutions or other materials about the exercise, so that the findings would be independent of the student's own assumptions. It also asked to commit and push only that file with the message `Add AI assumptions for exercise 2`.
+
+## Inputs provided
+
+- The homework description PDF (`תרגילי בית.pdf`), which includes the exercise 2 text (Builder / `MyStringBuilder`), attached to the conversation
+- The course instructions PDF (`מעבדה לפתרון בעיות בעיצוב קוד.pdf`), attached to the conversation
+- The supplied `MyStringBuilder.java` and `MainTrain.java`, also attached to the conversation earlier. The analysis was based on the exercise description text, and I did not read `assumptions-human.md`, `spec.md` or other solutions.
+
+## Context
+
+Fresh context: no. This was a continuation of an existing conversation that had already been used to set up the `ex02/` folder structure and to do repository cleanup (`.gitkeep` files, `.gitignore`, the workspace file). The analysis step did not use any exercise 2 specification, human assumptions or solution.
+
+## Notes
+
+The result was committed as `ca75878` ("Add AI assumptions for exercise 2").
