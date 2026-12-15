@@ -3,3 +3,9 @@ bin/
 .classpath
 .project
 .settings/
+
+# Local editor workspace
+code-design.code-workspace
+
+# ex01 shared support classes (local only)
+ex01/support/
