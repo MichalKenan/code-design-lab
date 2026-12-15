@@ -1,0 +1,26 @@
+{
+	"folders": [
+		{ "path": "ex01" },
+		{ "path": "ex02" },
+		{ "path": "ex03" },
+		{ "path": "ex04" },
+		{ "path": "ex05" },
+		{ "path": "ex06" },
+		{ "path": "ex07" },
+		{ "path": "ex08" }
+	],
+	"settings": {
+		"java.jdt.ls.java.home": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.9-hotspot",
+		"terminal.integrated.env.windows": {
+			"JAVA_HOME": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.9-hotspot",
+			"PATH": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.9-hotspot\\bin;${env:PATH}"
+		},
+		"java.configuration.runtimes": [
+			{
+				"name": "JavaSE-21",
+				"path": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.9-hotspot",
+				"default": true
+			}
+		]
+	}
+}
