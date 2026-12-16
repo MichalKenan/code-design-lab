@@ -54,3 +54,32 @@ Fresh context: yes. The session started with no earlier conversation and no impl
 - Not touched: `tests-human.md`, `tests-final.md`, and all implementation folders.
 - Tests were not run. There is no implementation in this step, so the expected values come from reasoning about the exercise and from exact arithmetic.
 - Behavior the exercise does not define is marked "Assumption" or "Open question" in the file: unary operators, whitespace, division by zero, unusual number formats, empty and null input, the floating-point rule.
+
+---
+
+# AI Use: tests-first implementation (`ai-tests-first/`)
+
+## Tool / Model
+Claude Code (VS Code extension), model Claude Sonnet 5.5 (`claude-sonnet-5-5`).
+
+## Role
+Developer. This was the tests-first implementation step: implement the exercise using the exercise description and `tests-final.md`. The output is in `ex03/ai-tests-first/`.
+
+## Main prompt(s)
+"Implement exercise 3 using the two attached course PDFs, the supplied Java starting files already in the repository, and `ex03/tests-final.md`. Before implementing, read the exercise 3 requirements and diagrams in the attached PDFs, `ex03/tests-final.md`, and the supplied starting files under `ex03/ai-tests-first/src/test/`, including `MainTrain.java`. Do not read `ex03/ai-code-first/`, `ex03/final/`, `tests-human.md`, `tests-ai.md`, or any earlier implementation. Write the implementation under `ex03/ai-tests-first/`, using `package test`. Follow the class diagram and required `Q3.calc` signature. Create `Q3.java`. Run the supplied `MainTrain` and test the behaviors in `tests-final.md`. Report the results and explain any failures. Keep temporary test files and build output out of Git. Update `ex03/ai-use.md` with an accurate entry. Do not modify the tests, `ai-code-first/`, or `final/`. Do not commit or push."
+
+## Inputs provided
+- The course assignment PDF and the Exercise 3 homework PDF (class diagram, Shunting Yard activity diagram, `Q3.calc` signature).
+- `ex03/tests-final.md`.
+- The supplied stub files in `ex03/ai-tests-first/src/test/`: `Expression`, `Number`, `BinaryExpression`, `Plus`, `Minus`, `Mul`, `Div` and `MainTrain`.
+
+Files read in the repo: `ex03/tests-final.md`, the stubs listed above, and `ex03/ai-use.md` (to update it; this showed the notes of the earlier sessions, including the `MainTrain` test 5 floating-point result). `ai-code-first/`, `final/`, `tests-human.md` and `tests-ai.md` were not read.
+
+## Context
+Fresh context: yes, with one caveat: reading `ai-use.md` to update it exposed the earlier sessions' notes (not their code). The implementation itself was written from the PDFs and `tests-final.md`.
+
+## Notes
+- Files written: `Expression`, `Number`, `BinaryExpression` (abstract), `Plus`, `Minus`, `Mul`, `Div` and the new `Q3.java`, all in `ex03/ai-tests-first/src/test/`.
+- Design: `Q3.calc` validates and converts the string to a postfix queue with Shunting Yard (left-associative, so `8-3-2` = 3), then builds the `Expression` tree from the postfix queue. Invalid input throws `IllegalArgumentException`. The final result is rounded to the nearest integer when within `1e-12` of it (finite values only), as chosen in `tests-final.md`.
+- Results: the supplied `MainTrain` printed only `done` (all 5 tests pass, including test 5). A temporary harness (outside the repo, in the scratchpad) covering every row of `tests-final.md` (valid, invalid, division by zero, floating-point, repeated calls, expression classes) had 0 failures.
+- Build output and the temporary harness were kept outside the repository. Tests, `ai-code-first/` and `final/` were not modified. Nothing was committed or pushed.
