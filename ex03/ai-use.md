@@ -26,3 +26,31 @@ Fresh context: yes. The session started with no previous solution or test docume
 - Assumptions: no unary minus, whitespace is ignored, and operators are left-associative.
 - `MainTrain` results: tests 1-4 pass. Test 5 fails (`wrong implementation to Q3 test5 (-10)`). `calc("7.5*(4.3+(6-12.3))/(0-3.0)")` returns `5.000000000000003`, because of double rounding, and the test checks `!= 5` exactly. Plain Java evaluating the same expression with doubles gives the same value, so this is not a parsing or precedence bug. I did not round the result to make the test pass.
 - `MainTrain.java` was not modified.
+
+---
+
+# AI Use: additional test proposals (`tests-ai.md`)
+
+## Tool / Model
+Claude Code (VS Code extension), model Claude Sonnet 5.5 (`claude-sonnet-5-5`).
+
+## Role
+Test reviewer. This was the tests-first step: propose additional test cases for `Q3.calc` only. No implementation was written. The output is `ex03/tests-ai.md`.
+
+## Main prompt(s)
+"Review the attached exercise 3 description and propose additional test cases for `Q3.calc`. You may read `ex03/tests-human.md` to avoid repeating my existing tests. Do not read `ex03/ai-code-first/`, `ex03/ai-tests-first/`, `ex03/final/`, or any existing implementation. Write your suggestions to `ex03/tests-ai.md`. For each test, include the input, the expected result or behavior, and what the test checks. If the exercise does not clearly define a behavior, mark it as an assumption or an open question rather than presenting it as a requirement. Do not implement the exercise or modify `tests-human.md` or `tests-final.md`. Update `ex03/ai-use.md` with a brief and accurate record of this session. Do not commit or push."
+
+## Inputs provided
+- The course assignment PDF (general rules and the Exercise 3 / Tests First description).
+- The Exercise 3 homework PDF (Interpreter pattern): the class diagram, the Shunting Yard activity diagram and the `Q3.calc` signature.
+
+Files read in the repo: `ex03/tests-human.md` (allowed by the prompt), `ex03/ai-use.md` (to update it), and `ex03/tests-ai.md` (a one-line placeholder). `ex03/ai-code-first/`, `ex03/ai-tests-first/` and `ex03/final/` were not opened. A directory listing of `ex03/` showed their names, and a byte count was taken of `tests-final.md`, but its content was not read.
+
+## Context
+Fresh context: yes. The session started with no earlier conversation and no implementation in view. One caveat: `ai-use.md` describes the earlier code-first session, and reading it to update it showed this session its notes, including the `MainTrain` floating-point result and the assumptions made there. The tests in `tests-ai.md` come from the exercise description and `tests-human.md`. The floating-point section (H) builds on the `tests-human.md` note, which itself quotes that result.
+
+## Notes
+- Files changed: `ex03/tests-ai.md` (written, replacing the placeholder) and `ex03/ai-use.md` (this section added; the earlier section is unchanged).
+- Not touched: `tests-human.md`, `tests-final.md`, and all implementation folders.
+- Tests were not run. There is no implementation in this step, so the expected values come from reasoning about the exercise and from exact arithmetic.
+- Behavior the exercise does not define is marked "Assumption" or "Open question" in the file: unary operators, whitespace, division by zero, unusual number formats, empty and null input, the floating-point rule.

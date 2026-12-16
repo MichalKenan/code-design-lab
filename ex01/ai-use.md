@@ -21,4 +21,4 @@ Fresh context: yes (the session started with this prompt and no earlier conversa
 - Result: `ex01/ai/src/test/PlayListIterator.java`. It is a lazy iterator with an explicit stack of (item array, position) pairs. It does not use recursion or pre-flatten the list.
 - Verification: the supplied `MainTrain` printed only `done` (no failures). A throwaway edge-case test, kept outside the repo, also passed. It covered empty playlists, nested empty playlists, `null` item arrays and `null` elements, repeated `hasNext()`, `next()` without `hasNext()`, `NoSuchElementException` when exhausted, `remove()` throwing `UnsupportedOperationException`, and a 50,000-level nesting depth.
 - Limitations: no cycle detection, which the exercise says to assume away. The iterator is not safe if the playlist's items are modified during iteration.
-- There is a stray stub at `ex01/ai/src/PlayListIterator.java` (outside `test/`) that I did not touch. It duplicates the class name, so remove it or exclude it from the build.
+
