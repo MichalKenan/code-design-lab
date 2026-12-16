@@ -56,7 +56,7 @@ The Shunting Yard diagram pops an operator from the stack only if the stack top 
 | C4 | `0.5*0.5` | `0.25` | Decimal operands with an exact binary result. |
 | C5 | `1.5+1.5` | `3` | Decimals whose sum is an integer. |
 | C6 | `10/4` | `2.5` | Integer operands with a non-integer result. This is not integer division. |
-| C7 | `123456789+987654321` | `1111111110` | Multi-digit operands that exceed the `int` range in the sum. The operands are read as `double`. |
+| C7 | `123456789+987654321` | `1111111110` | Multi-digit operands read in full. The sum is within the `int` range, so this is a multi-digit number test only. C8 covers a result outside the `int` range. |
 | C8 | `1000000*1000000` | `1000000000000` | An intermediate value that overflows `int`. The exact result in `double` is `1e12`. |
 | C9 | `0.1+0.2` | ≈ `0.3` | Floating-point error (`0.30000000000000004`). The test must use a tolerance. See section G. |
 | C10 | `007+1` | `8` (Assumption) | Leading zeros in an integer. It is not stated whether `007` is a number or an error. |
@@ -79,7 +79,7 @@ The human tests cover `3+`, `(3+5` and `3+x`. These cases are ones that a Shunti
 | D7 | `*3` | Throws | A leading binary operator. |
 | D8 | `3*` | Throws | A trailing binary operator. Similar to `3+` in the human tests, but with a different operator. |
 | D9 | `+` | Throws | An operator with no operands. |
-| D10 | `3+4 5` | Throws | Two numbers in a row with no operator. The extra operand must not be ignored. |
+| D10 | `3+4 5` | Decision needed (depends on the whitespace rule in section F) | Two numbers separated by a space. If all whitespace is removed before tokenization, this becomes `3+45` = `48`. If whitespace is allowed only between tokens, or is not allowed at all, it is invalid and should throw. The extra operand must never be silently ignored. |
 | D11 | `(3+4)(5)` | Throws | Adjacent groups. Implicit multiplication is not part of the exercise. |
 | D12 | `3(4)` | Throws | A number directly followed by a group. Same reason as D11. |
 | D13 | `(3+4)5` | Throws | A group directly followed by a number. |
@@ -120,10 +120,10 @@ If unary minus is rejected, E1–E6 all become "Throws" tests and double as inpu
 | F1 | `3 + 4 * 5` | `23`, or throws | Spaces around operators (already in `tests-human.md`). |
 | F2 | ` 3+4 ` | `7`, or throws | Leading and trailing spaces. |
 | F3 | `( 3 + 4 ) * 5` | `35`, or throws | Spaces inside parentheses. |
-| F4 | `1 2+3` | Throws under every reading except "ignore all spaces" (`15`) | Whitespace *inside* a number. Ignoring all spaces would silently merge the digits into `12`. This is the case that shows what "whitespace is allowed" means in practice. |
+| F4 | `1 2+3` | Decision needed: `15` if all whitespace is removed before tokenization; throws if whitespace is allowed only between tokens, or not allowed | Whitespace between two digits. Removing all whitespace first merges the digits into `12`. This is the case that shows what "whitespace is allowed" means in practice. |
 | F5 | `3\t+\n4` | `7`, or throws | Tabs and newlines. Only matters if whitespace is allowed. |
 
-D10 (`3+4 5`) and F4 together define how whitespace between two numbers is handled. Whichever way F4 is decided, D10 should still be a "Throws" test.
+D10 (`3+4 5`) and F4 (`1 2+3`) both depend on the same decision: how whitespace between two numbers is handled. The two possible rules give different results (merge the digits, or reject the input). Decide the rule first, then set the expected result of D10 and F4 to match.
 
 ## G. Division by zero and special `double` values (Open question)
 
