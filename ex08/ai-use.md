@@ -97,3 +97,65 @@ Fresh context: yes for the implementation. The documentation request continued t
   - Data added before the last stage is configured is silently dropped (outside the stated assumptions).
 - Noted from reading the code, not tested: behavior for a null `Predicate`, `Function` or `Consumer` is not specified and not validated; skipped elements are not logged.
 - Not tested: overlapping `add` and `stop`, and `stop` called from several threads or from inside a user function.
+
+## Reviewer
+
+### Tool / Model
+
+Claude Code (VS Code extension), model Claude Sonnet 5.6 (`claude-sonnet-5-6`).
+
+### Role
+
+Reviewer only: independent review and testing. No code, architecture or implementation changes.
+
+### Main prompt(s)
+
+One review prompt. Its main parts, quoted:
+
+> You are acting as the AI Reviewer for Exercise 8. Your task is to independently review the Developer's implementation against the lecturer's instructions, the original exercise requirements and the approved final architecture.
+
+> Distinguish between: Violations of the original exercise requirements. Deviations from the approved architecture. Implementation bugs. Accepted architecture limitations. Optional improvements.
+
+> Compile the Developer's implementation and run the lecturer's original `MainTrain1.java` without modifying it. Create and run additional temporary tests where needed to verify potential issues and relevant edge cases.
+
+> Do not rely solely on passing tests. Review the implementation itself for concurrency issues that may not appear during testing.
+
+The prompt also listed the review focus areas and the report structure, and these restrictions: only the listed files may be read, only `ex08/review-ai.md` may be modified, no Git history, previous AI conversations or Developer reports, and no staging, commits or pushes.
+
+A second prompt, later in the same session, asked for this documentation section.
+
+### Inputs provided
+
+- Original assignment PDF, attached (Exercise 8 requirements)
+- Course workflow instructions PDF, attached (lecturer's general instructions and Exercise 8 workflow)
+- `ex08/architecture-final.md`
+- `ex08/ai-developer/src/test/Pipe.java`
+- `ex08/ai-developer/src/test/Stoppable.java`
+- `ex08/ai-developer/src/test/MainTrain1.java`
+- `ex08/review-ai.md` (empty at the start)
+- `ex08/ai-use.md` (only in the documentation step, after the review was written)
+
+The tool also added some context automatically, including a Git status (which listed `ex08/ai-developer/src/test/Pipe.java` as modified) and recent commit titles. No other repository files were opened.
+
+### Context
+
+Fresh context: yes for the review. The documentation request continued the same Reviewer session.
+
+### Notes
+
+- Review performed: checked the implementation against the exercise requirements and the final architecture, including generic type safety, thread lifecycle, queue behavior, concurrency, stop propagation and exception handling. The report is in `ex08/review-ai.md`.
+- Compilation: JDK 21 on Windows, `javac -Xlint:all` on `Pipe.java`, `Stoppable.java` and `MainTrain1.java`, no warnings.
+- Lecturer's test: `MainTrain1` (the copy in `ai-developer`, unmodified) printed only `done` on the first run and on 100 repeated runs.
+- Additional tests (temporary, outside the repository): 25 checks, all passed in three consecutive runs. They covered FIFO order, blocking at capacity, stop with blocked producers and full queues, worker termination, repeated `add`/`stop` races, reconfiguration, nulls, `RuntimeException` and interrupts.
+- Issues during testing: two checks failed at first because the test added too few elements to block the producer. The test was corrected; `Pipe.java` was not changed.
+- Main findings: no violations of the exercise requirements, deviations from the architecture or implementation bugs within the stated assumptions. Edge cases:
+  - Low: an `Error` thrown by a user function ends the worker, and the producer then blocks when the queue fills.
+  - Low: `null` functions are accepted without validation.
+  - Informational: elements reaching an unconfigured Pipe are silently discarded (outside the stated assumptions).
+  - Informational: an interrupt flag set by a user function can drop the forwarded element (matches the architecture).
+- Recommendation: the implementation can be accepted as it is. Adding `Objects.requireNonNull` checks is optional.
+- Limitations and uncertainties:
+  - Passing tests do not prove the absence of race conditions, and no stress tool such as jcstress was used.
+  - Only one JDK and operating system were used.
+  - The lecturer's hidden `MainTest1` was not available, and `MainTrain1.java` was not compared with a separate original.
+  - The `map(null)` case and the element loss caused by `null` functions come from reading the code, not from a test.
